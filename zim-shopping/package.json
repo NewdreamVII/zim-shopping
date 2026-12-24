@@ -1,0 +1,14 @@
+{
+  "name": "zim-shopping",
+  "version": "1.0.0",
+  "description": "Zim-Shopping - Client-orders-only online storefront for real clothes and shoes in Zimbabwe.",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'Static site ready for deployment'",
+    "start": "npx serve ."
+  },
+  "keywords": ["ecommerce", "zimbabwe", "fashion", "shoes", "clothes", "vercel"],
+  "author": "Zim-Shopping",
+  "license": "MIT"
+}

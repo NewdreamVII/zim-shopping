@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zim-Shopping | Authentic Clothes &amp; Shoes — Order Direct</title>
+  <meta name="description" content="Shop real clothes and shoes in Zimbabwe. Easy client-only ordering with Cash on Delivery, EcoCash, InnBucks, and instant WhatsApp confirmation." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald: {
+              900: '#064e3b',
+              800: '#065f46',
+              700: '#047857',
+              600: '#059669',
+              50: '#ecfdf5',
+            },
+            gold: {
+              500: '#d4af37',
+              600: '#b8941f',
+              100: '#fbf5dc',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #receipt-printable, #receipt-printable * { visibility: visible; }
+      #receipt-printable {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 24px;
+        background: white;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 font-sans antialiased selection:bg-emerald-900 selection:text-white">
+
+  <!-- Announcement Bar -->
+  <div class="bg-emerald-900 text-stone-100 text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide">
+    <span>Zimbabwe's Client-Direct Fashion Store &bull; Same-Day Harare Delivery &bull; Nationwide Courier Available</span>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-full bg-emerald-900 flex items-center justify-center text-gold-500 font-serif font-bold text-lg shadow-sm group-hover:bg-emerald-800 transition">
+          Z
+        </div>
+        <div class="leading-tight">
+          <span class="font-serif font-bold text-xl sm:text-2xl tracking-tight text-emerald-900">Zim-Shopping</span>
+          <span class="hidden sm:block text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold">Client Orders Only</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-700">
+        <a href="#catalog" class="hover:text-emerald-800 transition">Shop Collection</a>
+        <a href="#how-it-works" class="hover:text-emerald-800 transition">How Ordering Works</a>
+        <a href="#delivery" class="hover:text-emerald-800 transition">Delivery &amp; Payment</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="open-bag-btn" type="button" class="relative inline-flex items-center gap-2 bg-emerald-900 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-full text-sm font-semibold shadow-sm transition cursor-pointer">
+          <svg class="w-4 h-4 text-gold-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span class="hidden sm:inline">Order Bag</span>
+          <span id="bag-count-badge" class="bg-gold-500 text-emerald-900 text-xs font-bold px-2 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden bg-emerald-900 text-white">
+    <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_right,_#d4af37,_transparent_55%)]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-gold-100 text-xs font-semibold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+          Direct Client Ordering &bull; 100% Real Stock
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
+          Authentic Clothes &amp; Shoes, Delivered to Your Door.
+        </h1>
+        <p class="text-stone-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+          Browse verified sneakers, leather boots, tailored outerwear, and everyday apparel curated for Zimbabwe. Place your order in seconds—no account required, pay via <strong class="text-white">Cash on Delivery</strong>, <strong class="text-white">EcoCash</strong>, or <strong class="text-white">InnBucks</strong>.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#catalog" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-gold-500 hover:bg-gold-600 text-emerald-900 font-bold text-sm shadow-lg transition">
+            Browse Catalog
+          </a>
+          <a href="#how-it-works" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-white/30 hover:bg-white/10 text-white font-semibold text-sm transition">
+            How to Order
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 hidden lg:grid grid-cols-2 gap-4">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" alt="Featured Sneakers" class="w-full h-56 object-cover rounded-2xl shadow-xl border border-white/10" onerror="this.src='https://placehold.co/600x400/064e3b/d4af37?text=Sneakers'" />
+        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80" alt="Leather Jacket" class="w-full h-56 object-cover rounded-2xl shadow-xl border border-white/10 translate-y-6" onerror="this.src='https://placehold.co/600x400/064e3b/d4af37?text=Outerwear'" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+      <div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emerald-900">Featured Collection</h2>
+        <p class="text-stone-600 mt-1 text-sm sm:text-base">Select your size and add items to your client order bag. Prices in USD.</p>
+      </div>
+
+      <!-- Search & Sort -->
+      <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+        <div class="relative flex-1 sm:w-64">
+          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+          </svg>
+          <input id="search-input" type="text" placeholder="Search shoes, jackets, jeans..." class="w-full pl-10 pr-4 py-2.5 rounded-full border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+        </div>
+        <select id="sort-select" class="px-4 py-2.5 rounded-full border border-stone-300 bg-white text-sm font-medium text-stone-700 focus:outline-none focus:ring-2 focus:ring-emerald-700">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A to Z</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Category Pills -->
+    <div id="category-pills" class="flex flex-wrap gap-2 mb-8"></div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-stone-200">
+      <p class="text-lg font-semibold text-stone-800">No items match your search.</p>
+      <p class="text-sm text-stone-500 mt-1">Try clearing your filter or searching for another item.</p>
+      <button id="reset-filters-btn" class="mt-4 px-5 py-2 rounded-full bg-emerald-900 text-white text-sm font-semibold hover:bg-emerald-800 transition cursor-pointer">
+        Show All Items
+      </button>
+    </div>
+  </main>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="bg-white border-y border-stone-200 py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="font-serif text-3xl font-bold text-emerald-900">Simple Client-Only Ordering</h2>
+        <p class="text-stone-600 mt-2 text-sm sm:text-base">No logins, no seller portals, no card gateways. Place an order in under a minute.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-6 rounded-2xl bg-stone-50 border border-stone-200">
+          <div class="w-10 h-10 rounded-full bg-emerald-900 text-gold-500 flex items-center justify-center font-bold mb-4">1</div>
+          <h3 class="font-bold text-lg text-stone-900">Pick Clothes &amp; Shoes</h3>
+          <p class="text-sm text-stone-600 mt-2 leading-relaxed">Browse real in-stock items, check materials and sizing, and add your preferred sizes to the order bag.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-stone-50 border border-stone-200">
+          <div class="w-10 h-10 rounded-full bg-emerald-900 text-gold-500 flex items-center justify-center font-bold mb-4">2</div>
+          <h3 class="font-bold text-lg text-stone-900">Submit Your Order</h3>
+          <p class="text-sm text-stone-600 mt-2 leading-relaxed">Enter your name, WhatsApp number, Zimbabwe city/suburb, and choose Cash on Delivery, EcoCash, or InnBucks.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-stone-50 border border-stone-200">
+          <div class="w-10 h-10 rounded-full bg-emerald-900 text-gold-500 flex items-center justify-center font-bold mb-4">3</div>
+          <h3 class="font-bold text-lg text-stone-900">Confirm on WhatsApp</h3>
+          <p class="text-sm text-stone-600 mt-2 leading-relaxed">Get an instant <code class="bg-stone-200 px-1.5 py-0.5 rounded text-xs">ZIM-2026-XXXX</code> reference receipt and send your order directly to our dispatch team on WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Delivery & Payment Info -->
+  <section id="delivery" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="bg-emerald-900 text-white rounded-2xl p-8">
+        <h3 class="font-serif text-2xl font-bold text-gold-500 mb-4">Delivery Across Zimbabwe</h3>
+        <ul class="space-y-3 text-sm text-stone-200">
+          <li class="flex justify-between border-b border-white/15 pb-2">
+            <span>Harare Metro (Same-Day / Next-Day)</span>
+            <strong class="text-white">$5.00</strong>
+          </li>
+          <li class="flex justify-between border-b border-white/15 pb-2">
+            <span>Chitungwiza, Norton &amp; Ruwa</span>
+            <strong class="text-white">$6.00</strong>
+          </li>
+          <li class="flex justify-between border-b border-white/15 pb-2">
+            <span>Bulawayo, Mutare, Gweru, Masvingo</span>
+            <strong class="text-white">$8.00</strong>
+          </li>
+          <li class="flex justify-between pt-1">
+            <span>Free Delivery on Orders Over</span>
+            <strong class="text-gold-500">$150.00</strong>
+          </li>
+        </ul>
+      </div>
+      <div class="bg-white rounded-2xl border border-stone-200 p-8">
+        <h3 class="font-serif text-2xl font-bold text-emerald-900 mb-4">Accepted Payment Methods</h3>
+        <div class="space-y-4 text-sm text-stone-600">
+          <div>
+            <p class="font-bold text-stone-900">Cash on Delivery (USD)</p>
+            <p>Inspect your clothes or shoes upon arrival in Harare and pay the rider directly.</p>
+          </div>
+          <div>
+            <p class="font-bold text-stone-900">EcoCash (USD)</p>
+            <p>Fast mobile transfer confirmed via WhatsApp before dispatch.</p>
+          </div>
+          <div>
+            <p class="font-bold text-stone-900">InnBucks (USD)</p>
+            <p>Pay seamlessly using your InnBucks account once your reference ID is generated.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-stone-900 text-stone-400 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div>
+        <span class="font-serif text-lg font-bold text-white">Zim-Shopping</span>
+        <span class="ml-2 text-stone-500">&bull; Client Orders Only &bull; Harare, Zimbabwe</span>
+      </div>
+      <p>&copy; 2026 Zim-Shopping. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div id="quickview-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl grid md:grid-cols-2 relative max-h-[90vh] overflow-y-auto">
+      <button id="close-quickview-btn" type="button" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-stone-100 text-stone-800 flex items-center justify-center shadow cursor-pointer" aria-label="Close modal">
+        &times;
+      </button>
+      <div class="bg-stone-100 h-72 md:h-auto">
+        <img id="qv-image" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <span id="qv-category" class="text-xs font-bold uppercase tracking-wider text-emerald-800"></span>
+          <h3 id="qv-title" class="font-serif text-2xl font-bold text-stone-900 mt-1"></h3>
+          <p id="qv-price" class="text-2xl font-bold text-emerald-900 mt-2"></p>
+          <p id="qv-desc" class="text-sm text-stone-600 mt-4 leading-relaxed"></p>
+          <p id="qv-material" class="text-xs text-stone-500 mt-3 italic"></p>
+
+          <div class="mt-5">
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Select Size</label>
+            <div id="qv-sizes" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <button id="qv-add-btn" type="button" class="mt-6 w-full py-3.5 rounded-full bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-sm shadow transition cursor-pointer">
+          Add to Order Bag
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-over Order Bag Drawer -->
+  <div id="bag-overlay" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm">
+    <aside id="bag-drawer" class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="px-6 py-5 border-b border-stone-200 flex items-center justify-between">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-emerald-900">Your Order Bag</h2>
+          <p class="text-xs text-stone-500">Client direct order &bull; No account needed</p>
+        </div>
+        <button id="close-bag-btn" type="button" class="w-9 h-9 rounded-full hover:bg-stone-100 text-stone-700 text-xl cursor-pointer" aria-label="Close bag">&times;</button>
+      </div>
+
+      <!-- Bag Items View -->
+      <div id="bag-items-view" class="flex-1 overflow-y-auto px-6 py-4 space-y-4"></div>
+
+      <!-- Checkout Form View -->
+      <form id="checkout-form-view" class="hidden flex-1 overflow-y-auto px-6 py-4 space-y-4">
+        <button id="back-to-bag-btn" type="button" class="text-xs font-semibold text-emerald-800 hover:underline flex items-center gap-1 cursor-pointer">
+          &larr; Back to Order Bag
+        </button>
+        <h3 class="font-bold text-stone-900 text-base">Delivery Details</h3>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Full Name *</label>
+          <input id="cust-name" required type="text" placeholder="e.g. Tendai Moyo" class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">WhatsApp / Phone Number *</label>
+          <input id="cust-phone" required type="tel" placeholder="e.g. +263 77 123 4567" class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Delivery Zone *</label>
+          <select id="cust-zone" class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm bg-white focus:ring-2 focus:ring-emerald-700 focus:outline-none">
+            <option value="Harare" data-fee="5">Harare Metro ($5.00)</option>
+            <option value="Chitungwiza/Norton/Ruwa" data-fee="6">Chitungwiza / Norton / Ruwa ($6.00)</option>
+            <option value="Nationwide" data-fee="8">Other Cities — Bulawayo, Mutare, Gweru ($8.00)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Street Address / Suburb *</label>
+          <input id="cust-address" required type="text" placeholder="e.g. 14 Samora Machel Ave, CBD / Avondale" class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Payment Method *</label>
+          <select id="cust-payment" class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm bg-white focus:ring-2 focus:ring-emerald-700 focus:outline-none">
+            <option value="Cash on Delivery (USD)">Cash on Delivery (USD)</option>
+            <option value="EcoCash (USD)">EcoCash (USD)</option>
+            <option value="InnBucks (USD)">InnBucks (USD)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Order Notes (Optional)</label>
+          <textarea id="cust-notes" rows="2" placeholder="Preferred delivery time or fit notes..." class="w-full px-3.5 py-2 rounded-lg border border-stone-300 text-sm focus:ring-2 focus:ring-emerald-700 focus:outline-none"></textarea>
+        </div>
+      </form>
+
+      <!-- Bag Footer -->
+      <div id="bag-footer" class="border-t border-stone-200 px-6 py-5 bg-stone-50 space-y-3">
+        <div class="flex justify-between text-sm text-stone-600">
+          <span>Subtotal</span>
+          <span id="bag-subtotal" class="font-semibold text-stone-900">$0.00</span>
+        </div>
+        <div class="flex justify-between text-sm text-stone-600">
+          <span>Delivery</span>
+          <span id="bag-delivery" class="font-semibold text-stone-900">$0.00</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-emerald-900 pt-2 border-t border-stone-200">
+          <span>Total (USD)</span>
+          <span id="bag-total">$0.00</span>
+        </div>
+        <button id="proceed-checkout-btn" type="button" class="w-full py-3.5 rounded-full bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-sm shadow transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+          Proceed to Place Order
+        </button>
+        <button id="submit-order-btn" type="submit" form="checkout-form-view" class="hidden w-full py-3.5 rounded-full bg-gold-500 hover:bg-gold-600 text-emerald-900 font-bold text-sm shadow transition cursor-pointer">
+          Confirm Client Order
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="receipt-printable" class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="text-center border-b border-stone-200 pb-4">
+        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-900 flex items-center justify-center mx-auto mb-2 font-bold text-xl">✓</div>
+        <h3 class="font-serif text-2xl font-bold text-emerald-900">Order Confirmed!</h3>
+        <p class="text-xs text-stone-500 mt-1">Reference ID: <strong id="rec-ref" class="text-stone-900"></strong></p>
+      </div>
+
+      <div class="py-4 space-y-2 text-sm border-b border-stone-200">
+        <div class="flex justify-between"><span class="text-stone-500">Client:</span><span id="rec-name" class="font-medium text-right"></span></div>
+        <div class="flex justify-between"><span class="text-stone-500">Phone:</span><span id="rec-phone" class="font-medium text-right"></span></div>
+        <div class="flex justify-between"><span class="text-stone-500">Delivery:</span><span id="rec-address" class="font-medium text-right"></span></div>
+        <div class="flex justify-between"><span class="text-stone-500">Payment:</span><span id="rec-payment" class="font-medium text-right"></span></div>
+      </div>
+
+      <div id="rec-items" class="py-4 space-y-2 text-sm border-b border-stone-200"></div>
+
+      <div class="pt-4 space-y-1 text-sm">
+        <div class="flex justify-between text-stone-600"><span>Subtotal</span><span id="rec-subtotal"></span></div>
+        <div class="flex justify-between text-stone-600"><span>Delivery</span><span id="rec-delivery"></span></div>
+        <div class="flex justify-between font-bold text-lg text-emerald-900 pt-2"><span>Total Due</span><span id="rec-total"></span></div>
+      </div>
+
+      <div class="mt-6 space-y-2.5 no-print">
+        <a id="rec-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+          Send Order via WhatsApp
+        </a>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="window.print()" type="button" class="py-2.5 rounded-full border border-stone-300 hover:bg-stone-50 text-stone-800 font-semibold text-sm cursor-pointer">
+            Print Receipt
+          </button>
+          <button id="close-receipt-btn" type="button" class="py-2.5 rounded-full bg-stone-900 hover:bg-stone-800 text-white font-semibold text-sm cursor-pointer">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white px-5 py-3 rounded-full text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300"></div>
+
+  <script>
+    // Replace with your live Zimbabwe WhatsApp number (no + or spaces)
+    const WHATSAPP_NUMBER = "O78 298 9981";
+
+    const PRODUCTS = [
+      {
+        id: "zim-01",
+        name: "Nike Air Force 1 '07 White",
+        category: "Sneakers",
+        price: 85,
+        material: "Full-grain leather upper, Air-Sole cushioning, rubber pivot sole.",
+        description: "The iconic low-top sneaker built for everyday durability and crisp street style. Pairs effortlessly with denim, chinos, or dresses.",
+        sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10", "UK 11"],
+        image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "zim-02",
+        name: "Adidas Ultraboost Light Running Shoe",
+        category: "Sneakers",
+        price: 110,
+        material: "Primeknit+ breathable textile upper, Continental™ rubber outsole.",
+        description: "Featherlight energy return engineered for all-day walking, training, and city errands across Harare.",
+        sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10"],
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "zim-03",
+        name: "Classic Chelsea Leather Boots",
+        category: "Boots & Formal",
+        price: 95,
+        material: "Genuine smooth calfskin leather, elastic side gussets, stitched sole.",
+        description: "Timeless dark espresso ankle boots tailored for smart-casual Fridays, weddings, and evening wear.",
+        sizes: ["UK 7", "UK 8", "UK 9", "UK 10", "UK 11"],
+        image: "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "zim-04",
+        name: "Oxford Cap-Toe Dress Shoes",
+        category: "Boots & Formal",
+        price: 78,
+        material: "Polished genuine leather with cushioned footbed and non-slip heel.",
+        description: "Sharp executive footwear finished in deep mahogany for boardroom confidence and formal occasions.",
+        sizes: ["UK 7", "UK 8", "UK 9", "UK 10", "UK 11"],
+        image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "zim-05",
+        name: "Levi's 511 Slim Fit Denim Jeans",
+        category: "Apparel",
+        price: 55,
+        material: "99% cotton, 1% elastane stretch denim.",
+        description: "Modern slim cut that sits below the waist with comfortable room to move from morning to night.",
+        sizes: ["30", "32", "34", "36", "38"],
+        image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "zim-06",
+        name: "Classic Biker Leather Jacket",
+        category: "Outerwear",
+        price: 120,
+        material: "Heavyweight pebbled leather with brushed silver zips and satin lining.",
+        description: "Structured asymmetrical moto jacket designed for cool Zimbabwe evenings and effortless layering.",
+        sizes: ["S", "M", "L", "XL"],
+        image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "zim-07",
+        name: "Tailored Linen Blend Blazer",
+        category: "Outerwear",
+        price: 88,
+        material: "55% linen, 45% breathable cotton blend.",
+        description: "Crisp single-breasted blazer tailored for warm-weather elegance without sacrificing structure.",
+        sizes: ["S", "M", "L", "XL", "XXL"],
+        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "zim-08",
+        name: "Heavyweight Cotton Hoodie",
+        category: "Apparel",
+        price: 42,
+        material: "380gsm brushed fleece cotton.",
+        description: "Relaxed-fit pullover hoodie featuring double-lined hood, kangaroo pocket, and ribbed cuffs.",
+        sizes: ["S", "M", "L", "XL"],
+        image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "zim-09",
+        name: "Emerald Satin Midi Wrap Dress",
+        category: "Dresses",
+        price: 68,
+        material: "Silky draped polyester satin with adjustable waist tie.",
+        description: "Luminous evening midi dress with a flattering wrap silhouette suited for celebrations and dinners.",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "zim-10",
+        name: "Floral Summer Maxi Dress",
+        category: "Dresses",
+        price: 54,
+        material: "Lightweight woven viscose crepe.",
+        description: "Airy, sun-ready maxi dress designed for effortless weekend wear and garden events.",
+        sizes: ["S", "M", "L", "XL"],
+        image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "zim-11",
+        name: "Crisp Poplin Oxford Shirt",
+        category: "Apparel",
+        price: 38,
+        material: "100% combed long-staple cotton.",
+        description: "Breathable button-down shirt finished with a structured collar for work or weekend styling.",
+        sizes: ["S", "M", "L", "XL", "XXL"],
+        image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "zim-12",
+        name: "Suede Low-Top Retro Trainer",
+        category: "Sneakers",
+        price: 72,
+        material: "Soft cow suede panels with vintage gum rubber sole.",
+        description: "Clean heritage silhouette built to complement tailored trousers or casual streetwear.",
+        sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10"],
+        image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    const CATEGORIES = ["All", "Sneakers", "Boots & Formal", "Outerwear", "Apparel", "Dresses"];
+    let state = {
+      category: "All",
+      search: "",
+      sort: "featured",
+      bag: JSON.parse(localStorage.getItem("zim_shopping_bag") || "[]"),
+      quickViewProduct: null,
+      quickViewSize: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function formatUSD(amount) {
+      return `$${Number(amount).toFixed(2)}`;
+    }
+
+    function showToast(msg) {
+      const toast = $("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+      }, 2400);
+    }
+
+    function saveBag() {
+      localStorage.setItem("zim_shopping_bag", JSON.stringify(state.bag));
+      updateBagUI();
+    }
+
+    function getDeliveryFee(subtotal) {
+      if (subtotal === 0) return 0;
+      if (subtotal >= 150) return 0;
+      const zoneSelect = $("cust-zone");
+      const selectedOption = zoneSelect.options[zoneSelect.selectedIndex];
+      return Number(selectedOption ? selectedOption.dataset.fee : 5);
+    }
+
+    function renderCategoryPills() {
+      const container = $("category-pills");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = state.category === cat;
+        return `<button data-cat="${cat}" class="px-4 py-2 rounded-full text-sm font-semibold transition cursor-pointer ${
+          active
+            ? "bg-emerald-900 text-white shadow-sm"
+            : "bg-white text-stone-700 border border-stone-200 hover:border-emerald-700 hover:text-emerald-900"
+        }">${cat}</button>`;
+      }).join("");
+
+      container.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          renderCategoryPills();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const grid = $("product-grid");
+      const empty = $("empty-state");
+      let list = [...PRODUCTS];
+
+      if (state.category !== "All") {
+        list = list.filter(p => p.category === state.category);
+      }
+      if (state.search.trim()) {
+        const q = state.search.trim().toLowerCase();
+        list = list.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q)
+        );
+      }
+      if (state.sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (state.sort === "price-desc") list.sort((a, b) => b.price - a.price);
+      if (state.sort === "name-asc") list.sort((a, b) => a.name.localeCompare(b.name));
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = list.map(p => `
+        <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col group">
+          <div class="relative aspect-[4/5] bg-stone-100 overflow-hidden cursor-pointer" data-qv="${p.id}">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              onerror="this.src='https://placehold.co/600x750/064e3b/d4af37?text=${encodeURIComponent(p.name)}'" />
+            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur text-emerald-900 text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wide">
+              ${p.category}
+            </span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-semibold text-stone-900 text-base leading-snug line-clamp-2 cursor-pointer hover:text-emerald-800" data-qv="${p.id}">
+                ${p.name}
+              </h3>
+              <p class="text-xs text-stone-500 mt-1">Sizes: ${p.sizes.slice(0, 4).join(", ")}${p.sizes.length > 4 ? "..." : ""}</p>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-2">
+              <span class="text-lg font-bold text-emerald-900">${formatUSD(p.price)}</span>
+              <button data-qv="${p.id}" type="button" class="px-4 py-2 rounded-full bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold transition cursor-pointer">
+                Select Size
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("[data-qv]").forEach(el => {
+        el.addEventListener("click", () => openQuickView(el.dataset.qv));
+      });
+    }
+
+    function openQuickView(productId) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      state.quickViewProduct = p;
+      state.quickViewSize = p.sizes[0];
+
+      $("qv-image").src = p.image;
+      $("qv-image").alt = p.name;
+      $("qv-category").textContent = p.category;
+      $("qv-title").textContent = p.name;
+      $("qv-price").textContent = formatUSD(p.price);
+      $("qv-desc").textContent = p.description;
+      $("qv-material").textContent = "Material: " + p.material;
+
+      renderQuickViewSizes();
+      $("quickview-modal").classList.remove("hidden");
+    }
+
+    function renderQuickViewSizes() {
+      const p = state.quickViewProduct;
+      $("qv-sizes").innerHTML = p.sizes.map(sz => {
+        const active = state.quickViewSize === sz;
+        return `<button type="button" data-size="${sz}" class="px-3.5 py-2 rounded-lg text-xs font-bold border transition cursor-pointer ${
+          active
+            ? "bg-emerald-900 text-white border-emerald-900"
+            : "bg-white text-stone-700 border-stone-300 hover:border-emerald-700"
+        }">${sz}</button>`;
+      }).join("");
+
+      $("qv-sizes").querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.quickViewSize = btn.dataset.size;
+          renderQuickViewSizes();
+        });
+      });
+    }
+
+    function addToBag(product, size) {
+      const existing = state.bag.find(item => item.id === product.id && item.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.bag.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          size: size,
+          qty: 1
+        });
+      }
+      saveBag();
+      showToast(`Added ${product.name} (${size}) to order bag`);
+    }
+
+    function updateBagUI() {
+      const totalQty = state.bag.reduce((sum, i) => sum + i.qty, 0);
+      $("bag-count-badge").textContent = totalQty;
+
+      const subtotal = state.bag.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const delivery = getDeliveryFee(subtotal);
+      const total = subtotal + delivery;
+
+      $("bag-subtotal").textContent = formatUSD(subtotal);
+      $("bag-delivery").textContent = subtotal >= 150 ? "FREE" : formatUSD(delivery);
+      $("bag-total").textContent = formatUSD(total);
+      $("proceed-checkout-btn").disabled = state.bag.length === 0;
+
+      const container = $("bag-items-view");
+      if (state.bag.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 text-stone-500">
+            <p class="font-semibold text-stone-700">Your order bag is empty.</p>
+            <p class="text-xs mt-1">Browse the catalog and pick your clothes or shoes.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.bag.map((item, idx) => `
+        <div class="flex gap-3 pb-4 border-b border-stone-200">
+          <img src="${item.image}" alt="${item.name}" class="w-16 h-20 object-cover rounded-lg bg-stone-100 shrink-0" />
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold text-stone-900 truncate">${item.name}</p>
+            <p class="text-xs text-stone-500">Size: ${item.size} &bull; ${formatUSD(item.price)}</p>
+            <div class="flex items-center justify-between mt-2">
+              <div class="inline-flex items-center border border-stone-300 rounded-full overflow-hidden">
+                <button type="button" data-dec="${idx}" class="px-2.5 py-0.5 text-sm font-bold hover:bg-stone-100 cursor-pointer">-</button>
+                <span class="px-2 text-xs font-bold">${item.qty}</span>
+                <button type="button" data-inc="${idx}" class="px-2.5 py-0.5 text-sm font-bold hover:bg-stone-100 cursor-pointer">+</button>
+              </div>
+              <button type="button" data-rem="${idx}" class="text-xs text-red-600 hover:underline font-medium cursor-pointer">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-dec]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.dec);
+          if (state.bag[idx].qty > 1) state.bag[idx].qty -= 1;
+          else state.bag.splice(idx, 1);
+          saveBag();
+        });
+      });
+      container.querySelectorAll("[data-inc]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.inc);
+          state.bag[idx].qty += 1;
+          saveBag();
+        });
+      });
+      container.querySelectorAll("[data-rem]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.rem);
+          state.bag.splice(idx, 1);
+          saveBag();
+        });
+      });
+    }
+
+    function openBag() {
+      $("bag-overlay").classList.remove("hidden");
+      showBagItemsView();
+    }
+
+    function closeBag() {
+      $("bag-overlay").classList.add("hidden");
+    }
+
+    function showBagItemsView() {
+      $("bag-items-view").classList.remove("hidden");
+      $("checkout-form-view").classList.add("hidden");
+      $("proceed-checkout-btn").classList.remove("hidden");
+      $("submit-order-btn").classList.add("hidden");
+    }
+
+    function showCheckoutView() {
+      $("bag-items-view").classList.add("hidden");
+      $("checkout-form-view").classList.remove("hidden");
+      $("proceed-checkout-btn").classList.add("hidden");
+      $("submit-order-btn").classList.remove("hidden");
+    }
+
+    // Event bindings
+    $("search-input").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderProducts();
+    });
+    $("sort-select").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderProducts();
+    });
+    $("reset-filters-btn").addEventListener("click", () => {
+      state.category = "All";
+      state.search = "";
+      $("search-input").value = "";
+      renderCategoryPills();
+      renderProducts();
+    });
+    $("open-bag-btn").addEventListener("click", openBag);
+    $("close-bag-btn").addEventListener("click", closeBag);
+    $("bag-overlay").addEventListener("click", (e) => {
+      if (e.target === $("bag-overlay")) closeBag();
+    });
+    $("close-quickview-btn").addEventListener("click", () => $("quickview-modal").classList.add("hidden"));
+    $("quickview-modal").addEventListener("click", (e) => {
+      if (e.target === $("quickview-modal")) $("quickview-modal").classList.add("hidden");
+    });
+    $("qv-add-btn").addEventListener("click", () => {
+      if (state.quickViewProduct && state.quickViewSize) {
+        addToBag(state.quickViewProduct, state.quickViewSize);
+        $("quickview-modal").classList.add("hidden");
+      }
+    });
+    $("proceed-checkout-btn").addEventListener("click", showCheckoutView);
+    $("back-to-bag-btn").addEventListener("click", showBagItemsView);
+    $("cust-zone").addEventListener("change", updateBagUI);
+
+    $("checkout-form-view").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (state.bag.length === 0) return;
+
+      const ref = "ZIM-2026-" + Math.floor(1000 + Math.random() * 9000);
+      const name = $("cust-name").value.trim();
+      const phone = $("cust-phone").value.trim();
+      const zone = $("cust-zone").value;
+      const address = $("cust-address").value.trim();
+      const payment = $("cust-payment").value;
+      const notes = $("cust-notes").value.trim();
+
+      const subtotal = state.bag.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const delivery = getDeliveryFee(subtotal);
+      const total = subtotal + delivery;
+
+      $("rec-ref").textContent = ref;
+      $("rec-name").textContent = name;
+      $("rec-phone").textContent = phone;
+      $("rec-address").textContent = `${address} (${zone})`;
+      $("rec-payment").textContent = payment;
+      $("rec-subtotal").textContent = formatUSD(subtotal);
+      $("rec-delivery").textContent = subtotal >= 150 ? "FREE" : formatUSD(delivery);
+      $("rec-total").textContent = formatUSD(total);
+
+      $("rec-items").innerHTML = state.bag.map(i => `
+        <div class="flex justify-between">
+          <span>${i.qty}x ${i.name} (${i.size})</span>
+          <span class="font-semibold">${formatUSD(i.price * i.qty)}</span>
+        </div>
+      `).join("");
+
+      const waLines = [
+        `*NEW ORDER — ZIM-SHOPPING*`,
+        `Ref: ${ref}`,
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Address: ${address} (${zone})`,
+        `Payment: ${payment}`,
+        ``,
+        `*Items:*`,
+        ...state.bag.map(i => `- ${i.qty}x ${i.name} (${i.size}) — ${formatUSD(i.price * i.qty)}`),
+        ``,
+        `Subtotal: ${formatUSD(subtotal)}`,
+        `Delivery: ${subtotal >= 150 ? "FREE" : formatUSD(delivery)}`,
+        `*Total Due: ${formatUSD(total)}*`,
+        notes ? `Notes: ${notes}` : ``
+      ].filter(Boolean).join("\n");
+
+      $("rec-whatsapp-link").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waLines)}`;
+
+      // Clear bag & show receipt
+      state.bag = [];
+      saveBag();
+      closeBag();
+      $("checkout-form-view").reset();
+      $("receipt-modal").classList.remove("hidden");
+    });
+
+    $("close-receipt-btn").addEventListener("click", () => {
+      $("receipt-modal").classList.add("hidden");
+    });
+
+    // Init
+    renderCategoryPills();
+    renderProducts();
+    updateBagUI();
+  </script>
+</body>
+</html>
